@@ -14,3 +14,4 @@ trafilatura
 requests
 lxml
 streamlit
+rich
