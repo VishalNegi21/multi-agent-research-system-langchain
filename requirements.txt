@@ -3,6 +3,7 @@ langchain
 langchain-core
 langchain-community
 langchain-groq
+langchain-google-genai
 requests
 tavily-python
 python-dotenv

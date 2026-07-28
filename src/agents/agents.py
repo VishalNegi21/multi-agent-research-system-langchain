@@ -4,13 +4,14 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from src.tools.tools import web_search , scrape_url
 from dotenv import load_dotenv
+from langchain_google_genai import ChatGoogleGenerativeAI
 
 load_dotenv()
 
 
-llm = ChatGroq(
-    model="llama-3.3-70b-versatile",
-    temperature=0
+llm = ChatGoogleGenerativeAI(
+    model="gemini-2.5-flash",
+    temperature=0,
 )
 
 # search agent
@@ -30,6 +31,20 @@ Instructions:
 - Do not make assumptions.
 - Your output should only contain search results that can be passed to another agent for scraping.
 
+IMPORTANT:
+Return the output of the web_search tool exactly as received.
+
+Do NOT summarize.
+Do NOT remove URLs.
+Do NOT rewrite the results.
+Do NOT add explanations.
+
+Your final response must contain exactly:
+- Title
+- URL
+- Snippet
+
+for every search result.
 Your goal is to discover the best possible sources, not to answer the question.
 """
 
@@ -89,7 +104,7 @@ Instructions:
 - Do not invent facts.
 - If different sources disagree, mention the disagreement.
 - End with a concise conclusion.
-
+- List all the URLs used.
 
 Return only the final report.
 """)
