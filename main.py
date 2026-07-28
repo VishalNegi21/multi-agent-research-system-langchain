@@ -1,3 +1,6 @@
 from src.tools.tools import web_search,scrape_url
-out = scrape_url.invoke("https://en.wikipedia.org/wiki/Artificial_intelligence")
-print(out)
+from src.pipelines.pipelines import research_pipeline
+
+topic = "Langchain VS Langgraph"
+
+research_pipeline(topic=topic)
