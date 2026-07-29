@@ -54,7 +54,6 @@ with st.sidebar:
     st.code(
         """
 LangChain
-LangGraph Agents
 Tavily Search
 BeautifulSoup
 Gemini
