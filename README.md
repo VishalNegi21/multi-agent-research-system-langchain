@@ -1,4 +1,4 @@
-# Multi Agent LangChain
+# Multi Agent LangChain Research Platform
 
 A modern, open-source research assistant built with Python, Streamlit, and LangChain. This project demonstrates a multi-agent workflow that can search the web, scrape relevant sources, generate a structured research report, and provide a critique of the output.
 
