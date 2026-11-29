@@ -126,8 +126,12 @@ export default function App() {
   };
 
   const running = status === "running";
-  const keysMissing =
-    health && (!health.google_api_key_set || !health.tavily_api_key_set);
+  const missingKeys = health
+    ? [
+        !health.groq_api_key_set && "GROQ_API_KEY",
+        !health.tavily_api_key_set && "TAVILY_API_KEY",
+      ].filter(Boolean)
+    : [];
 
   return (
     <div className="shell">
@@ -145,11 +149,9 @@ export default function App() {
             Can't reach the API. Start it with <code>uvicorn api:app --reload</code> and refresh.
           </div>
         )}
-        {keysMissing && (
+        {missingKeys.length > 0 && (
           <div className="banner banner-warn" role="alert">
-            The API is running but {!health.google_api_key_set && "GOOGLE_API_KEY"}
-            {!health.google_api_key_set && !health.tavily_api_key_set && " and "}
-            {!health.tavily_api_key_set && "TAVILY_API_KEY"} isn't set in its environment.
+            The API is running but missing {missingKeys.join(" and ")} in its environment.
           </div>
         )}
 
