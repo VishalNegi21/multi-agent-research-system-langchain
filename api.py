@@ -110,17 +110,17 @@ def to_text(value: Any) -> str:
 def health():
     return {
         "status": "ok",
-        "google_api_key_set": bool(os.getenv("GOOGLE_API_KEY")),
+        "groq_api_key_set": bool(os.getenv("GROQ_API_KEY")),
         "tavily_api_key_set": bool(os.getenv("TAVILY_API_KEY")),
     }
 
 
 @app.post("/api/research", response_model=ResearchResponse)
 async def run_research(payload: ResearchRequest):
-    if not os.getenv("GOOGLE_API_KEY") or not os.getenv("TAVILY_API_KEY"):
+    if not os.getenv("GROQ_API_KEY") or not os.getenv("TAVILY_API_KEY"):
         raise HTTPException(
             status_code=500,
-            detail="Server is missing GOOGLE_API_KEY or TAVILY_API_KEY in the environment.",
+            detail="Server is missing GROQ_API_KEY or TAVILY_API_KEY in the environment.",
         )
 
     started = time.perf_counter()

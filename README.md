@@ -25,7 +25,7 @@ It is designed as a simple but practical example of how multiple specialized age
 - Python 3.11+
 - Streamlit
 - LangChain
-- Google Gemini
+- Groq
 - Tavily Search API
 - BeautifulSoup, trafilatura, readability-lxml
 
@@ -53,7 +53,7 @@ It is designed as a simple but practical example of how multiple specialized age
 Before running the project, make sure you have:
 
 - Python 3.11 or newer
-- A Google AI API key for Gemini
+- A Groq API key
 - A Tavily API key for search
 
 ### Installation
@@ -74,7 +74,7 @@ pip install -r requirements.txt
 Create a `.env` file in the project root with the following values:
 
 ```env
-GOOGLE_API_KEY=your_google_api_key
+GROQ_API_KEY=your_groq_api_key
 TAVILY_API_KEY=your_tavily_api_key
 ```
 
