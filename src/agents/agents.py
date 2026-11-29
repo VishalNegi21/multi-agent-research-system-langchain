@@ -5,13 +5,14 @@ from langchain_core.output_parsers import StrOutputParser
 from src.tools.tools import web_search , scrape_url
 from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_groq import ChatGroq
 
 load_dotenv()
 
 
-llm = ChatGoogleGenerativeAI(
-    model="gemini-3.5-flash",
-    temperature=0,
+llm = ChatGroq(
+    model="openai/gpt-oss-120b",
+    temperature=0.2,
 )
 
 # search agent
